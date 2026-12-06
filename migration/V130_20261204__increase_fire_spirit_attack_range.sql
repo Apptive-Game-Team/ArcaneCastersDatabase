@@ -12,14 +12,14 @@ BEGIN
     WHERE go.name = 'fire_spirit' AND p.name = 'attack_range'
     FOR UPDATE OF pv;
 
-    IF current_range = 2.0 THEN
+    IF current_range = 3.75 THEN
         RETURN;
     END IF;
     IF current_range IS DISTINCT FROM 1.5 THEN
-        RAISE EXCEPTION 'Unexpected fire_spirit.attack_range: % (expected 1.5 or 2.0)', current_range;
+        RAISE EXCEPTION 'Unexpected fire_spirit.attack_range: % (expected 1.5 or 3.75)', current_range;
     END IF;
 
-    UPDATE parameter_values SET value = 2.0, updated_at = now() WHERE id = range_row_id;
+    UPDATE parameter_values SET value = 3.75, updated_at = now() WHERE id = range_row_id;
     UPDATE magics SET updated_at = now() WHERE name = 'fire_spirit';
 END
 $$;

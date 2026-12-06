@@ -9,6 +9,11 @@ DECLARE
 BEGIN
     FOR target IN
         SELECT * FROM (VALUES
+            ('electric_tower', 'attack_interval', 1, 1.35, 'electric_tower'),
+            ('fire_spirit', 'hp', 350, 450, 'fire_spirit'),
+            ('storm_rider', 'attack_interval', 0.7, 0.65, 'storm_rider'),
+            ('storm_rider', 'speed', 3, 5, 'storm_rider'),
+            ('zap_mouse', 'speed', 1.2, 1.7, 'zap_mouse'),
             ('firework_shell', 'damage', 30, 60, 'firework_tower'),
             ('firework_shell', 'radius', 1.5, 3.5, 'firework_tower'),
             ('firework_tower', 'attack_range', 1.5, 3.5, 'firework_tower'),
@@ -16,10 +21,10 @@ BEGIN
             ('ground_cannon', 'hp', 450, 390, 'cannon'),
             ('stone_gargoyle', 'damage', 50, 100, 'stone_gargoyle'),
             ('stone_gargoyle', 'hp', 240, 365, 'stone_gargoyle'),
-            ('storm_rider', 'damage', 30, 90, 'storm_rider'),
-            ('storm_rider', 'hp', 220, 280, 'storm_rider'),
+            ('storm_rider', 'damage', 30, 120, 'storm_rider'),
+            ('storm_rider', 'hp', 220, 550, 'storm_rider'),
             ('wind_totem', 'push_range_z', 3, 6, 'wind_totem'),
-            ('zap_mouse', 'hp', 70, 125, 'zap_mouse')
+            ('zap_mouse', 'hp', 70, 185, 'zap_mouse')
         ) AS v(object_name, parameter_name, previous_value, proposed_value, card_name)
     LOOP
         SELECT pv.id, pv.value INTO STRICT param_row_id, current_value
