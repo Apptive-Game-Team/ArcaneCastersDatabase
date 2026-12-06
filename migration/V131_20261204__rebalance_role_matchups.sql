@@ -18,8 +18,6 @@ BEGIN
             ('stone_gargoyle', 'hp', 240, 365, 'stone_gargoyle'),
             ('storm_rider', 'damage', 30, 90, 'storm_rider'),
             ('storm_rider', 'hp', 220, 280, 'storm_rider'),
-            ('storm_stag', 'damage', 150, 240, 'storm_stag'),
-            ('storm_stag', 'hp', 300, 1200, 'storm_stag'),
             ('wind_totem', 'push_range_z', 3, 6, 'wind_totem'),
             ('zap_mouse', 'hp', 70, 125, 'zap_mouse')
         ) AS v(object_name, parameter_name, previous_value, proposed_value, card_name)
