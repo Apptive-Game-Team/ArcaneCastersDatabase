@@ -7,7 +7,9 @@ WITH tuning(object_name, parameter_name, value, magic_name) AS (
         ('lightning_cloud', 'attack_interval', 2, 'lightning_drop'),
         ('lightning_cloud', 'quantity', 3, 'lightning_drop'),
         ('meteor_shower', 'mana_cost', 70, 'meteor_shower'),
-        ('meteor_shower', 'radius', 12, 'meteor_shower')
+        ('meteor_shower', 'radius', 12, 'meteor_shower'),
+        ('meteor_shower', 'count', 48, 'meteor_shower'),
+        ('meteor_shower', 'attack_interval', 0.2, 'meteor_shower')
 ),
 changed AS (
     UPDATE parameter_values stored
