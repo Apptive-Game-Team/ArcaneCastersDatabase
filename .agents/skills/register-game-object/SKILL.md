@@ -1,6 +1,6 @@
 ---
 name: register-game-object
-description: Write a Flyway migration that registers a new game object or magic in the shared game database, including the counter tags the bot needs. Use when adding a unit, building, projectile, or magic to `migration/`, or when a client-side skill hands off the server portion of a new magic.
+description: Write a Flyway migration that registers a new game object or magic in the shared game database, including the counter tags the bot needs. Use when adding a unit, building, projectile, or magic to `migration/`, when setting existing game-object parameters to specified values, or when a client-side skill hands off the server portion of a new magic.
 ---
 
 # Register Game Object
@@ -11,6 +11,22 @@ game database.
 The client skills `make-magic` and `make-prefab` cover localization, sprites, and prefabs
 only; they state that server work is out of their scope. This skill is where that work
 lands.
+
+## Setting existing parameter values
+
+For a balance change that specifies a final value, resolve the target row by object and
+parameter name. When exactly one row must exist, validate that separately (for example,
+with PL/pgSQL `SELECT ... INTO STRICT`). Then update by its resolved ID:
+
+```sql
+UPDATE parameter_values
+SET value = 450, updated_at = now()
+WHERE id = param_row_id AND value IS DISTINCT FROM 450;
+```
+
+This sets any prior HP to 450 and preserves the timestamp on a rerun. Update related
+timestamps only when the parameter changes. Require a particular previous value only
+when the requested transition depends on it, for example when preserving a manual override.
 
 ## Why tags are not optional
 
@@ -23,7 +39,7 @@ Nothing fails. No error is logged. The object is simply invisible to every bot's
 reasoning, in every environment, forever. That is why the rule is enforced on the pull
 request instead of relying on a runtime check: there is no runtime symptom to notice.
 
-## Workflow
+## Registration workflow
 
 1. Read `README.md` for the migration rules and the ownership boundaries.
 2. Find the highest migration version on `main`, not in your working copy:
