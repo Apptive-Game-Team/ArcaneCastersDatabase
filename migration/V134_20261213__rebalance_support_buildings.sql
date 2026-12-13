@@ -34,7 +34,28 @@ BEGIN
         END IF;
     END LOOP;
 
-    UPDATE magics SET updated_at = now() WHERE name = ANY(changed_cards);
+    INSERT INTO parameters(name)
+    VALUES ('battery_capacity'), ('battery_initial_percent'), ('battery_charge_per_second')
+    ON CONFLICT (name) DO NOTHING;
+
+    -- 관리자가 건물별로 조정한 배터리 수치는 유지한다.
+    WITH defaults(parameter_name, initial_value) AS (
+        VALUES ('battery_capacity', 600),
+               ('battery_initial_percent', 30),
+               ('battery_charge_per_second', 50)
+    ), added AS (
+        INSERT INTO parameter_values(game_object_id, parameter_id, value, updated_at)
+        SELECT go.id, p.id, d.initial_value, now()
+        FROM defaults d
+        JOIN parameters p ON p.name = d.parameter_name
+        CROSS JOIN game_objects go
+        WHERE go.name IN ('life_tree', 'healing_totem')
+        ON CONFLICT (parameter_id, game_object_id) DO NOTHING
+        RETURNING game_object_id
+    )
+    UPDATE magics SET updated_at = now()
+    WHERE name = ANY(changed_cards)
+       OR name IN (SELECT go.name FROM added JOIN game_objects go ON go.id = added.game_object_id);
 END
 $$;
 
