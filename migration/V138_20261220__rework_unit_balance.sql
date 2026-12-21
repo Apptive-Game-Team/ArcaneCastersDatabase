@@ -106,10 +106,11 @@ BEGIN
     ON CONFLICT (magic_id, deck_id) DO UPDATE
     SET count = deck_cards.count + EXCLUDED.count;
 
-    -- 과거 데이터에 보유 장수보다 많은 카드를 넣은 덱이 있으면 해당 덱도 유지한다.
+    -- 시작 덱(user_id = 0)에는 users 행이 없으므로 등록된 사용자와 봇의 보유 장수만 보정한다.
     INSERT INTO user_magics(user_id, magic_id, count)
     SELECT d.user_id, replacement_id, MAX(dc.count)
     FROM deck_cards dc JOIN decks d ON d.id = dc.deck_id
+    JOIN users u ON u.id = d.user_id
     WHERE dc.magic_id = replacement_id
       AND EXISTS (SELECT 1 FROM deck_cards old WHERE old.deck_id = d.id AND old.magic_id = wind_id)
     GROUP BY d.user_id
