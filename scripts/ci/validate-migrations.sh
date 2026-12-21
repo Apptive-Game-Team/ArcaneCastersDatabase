@@ -123,6 +123,14 @@ for file in "${base_migrations[@]}"; do
         continue
     fi
     if ! git diff --quiet "$BASE_REF" -- "$MIGRATION_DIR/$file"; then
+        # #177: V138은 dev에서 롤백됐고 deploy에는 포함되지 않았다. 이 수정만 허용한다.
+        # dev database checksums 작업에서도 실제 적용 이력을 검증한다.
+        if [ "$file" = 'V138_20261220__rework_unit_balance.sql' ] \
+            && [ "$(git rev-parse "$BASE_REF:$MIGRATION_DIR/$file")" = 'f48eb9e4c0c70497565d7cb0b91a59f756651703' ] \
+            && [ "$(git hash-object "$MIGRATION_DIR/$file")" = 'fa5951fac9642e42d135e488e757a9d3b917ed40' ]; then
+            pass "$file was corrected after its first migration rolled back (#177)"
+            continue
+        fi
         fail "$file was modified - published migrations are immutable (rule 1); use a forward-fix migration"
         changed=1
     fi
