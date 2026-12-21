@@ -14,7 +14,8 @@ these, so open the file by path.
 
 - `.agents/skills/register-game-object/SKILL.md` — write a Flyway migration that registers a new
   game object or magic in the shared game database, including the counter tags the bot needs; use
-  when adding a unit, building, projectile, or magic to `migration/`, or when a client-side skill
+  when adding a unit, building, projectile, or magic to `migration/`,
+  when updating MagicBook `display_stats` or its formulas, or when a client-side skill
   hands off the server portion of a new magic. For balance updates to existing parameters, read the skill's "Setting existing parameter values" section.
 
 Follow [`.agents/skills/register-game-object/SKILL.md`](.agents/skills/register-game-object/SKILL.md)
