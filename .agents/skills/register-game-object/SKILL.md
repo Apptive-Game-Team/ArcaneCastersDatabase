@@ -1,6 +1,6 @@
 ---
 name: register-game-object
-description: Write a Flyway migration that registers a new game object or magic in the shared game database, including the counter tags the bot needs. Use when adding a unit, building, projectile, or magic to `migration/`, when setting existing game-object parameters to specified values, or when a client-side skill hands off the server portion of a new magic.
+description: Write a Flyway migration that registers a new game object or magic in the shared game database, including the counter tags the bot needs. Use for magics.display_stats, 마법서 표시 설정 and formulas, when adding a unit, building, projectile, or magic to `migration/`, when setting existing game-object parameters to specified values, or when a client-side skill hands off the server portion of a new magic.
 ---
 
 # Register Game Object
@@ -8,9 +8,12 @@ description: Write a Flyway migration that registers a new game object or magic 
 Use this skill when a new unit, building, projectile, or magic has to exist in the shared
 game database.
 
-The client skills `make-magic` and `make-prefab` cover localization, sprites, and prefabs
-only; they state that server work is out of their scope. This skill is where that work
-lands.
+The client make-magic skill covers localization, rendering and stat previews.
+Use this skill for new database rows and display overrides on existing magics.
+
+## MagicBook display settings
+
+For new or existing magic display rows read [MagicBook display settings](references/magic-book-stats.md). Leave display_stats NULL when default stats suffice. Add a new migration for exceptions. The Unity make-magic skill owns translation keys and rendering checks.
 
 ## Setting existing parameter values
 
